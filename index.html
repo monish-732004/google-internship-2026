@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+<!-- VERY IMPORTANT FOR MOBILE -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Careers</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: url('download (8).jpg') no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* HEADER */
+.header {
+    padding: 15px 20px;
+    font-size: 20px;
+    font-weight: bold;
+}
+.header span { color: #4285F4; }
+
+/* LAYOUT */
+.main {
+    display: flex;
+    height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 80px;
+    position: fixed;
+    top: 60px;
+    left: 0;
+    height: calc(100vh - 60px);
+    background: rgba(255,255,255,0.2);
+    backdrop-filter: blur(6px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 20px;
+    gap: 20px;
+}
+
+/* CONTENT */
+.content {
+    flex: 1;
+    margin-left: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* CARD */
+.card {
+    background: rgba(255,255,255,0.95);
+    padding: 25px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.card h2 {
+    font-size: 22px;
+    text-align: center;
+}
+
+/* INPUTS */
+input, select {
+    width: 100%;
+    padding: 14px;
+    margin-top: 12px;
+    border-radius: 25px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+/* BUTTON */
+button {
+    margin-top: 20px;
+    width: 100%;
+    padding: 14px;
+    background: #4285F4;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+/* PRANK SCREEN */
+#prank {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    justify-content: center;
+    align-items: center;
+}
+
+/* VIDEO */
+video {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+}
+
+/* TEXT */
+.prank-text {
+    position: relative;
+    text-align: center;
+    color: white;
+}
+
+/* BIG TEXT (mobile responsive) */
+.prank-text h1 {
+    font-size: 12vw;
+    animation: zoom 1s infinite alternate;
+}
+
+/* SIGNATURE */
+.signature {
+    font-size: 5vw;
+    margin-top: 10px;
+}
+
+/* ANIMATION */
+@keyframes zoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.2); }
+}
+
+/* 📱 EXTRA MOBILE FIX */
+@media (max-width: 600px) {
+    .sidebar {
+        display: none;
+    }
+
+    .content {
+        margin-left: 0;
+    }
+
+    .card {
+        width: 90%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <span>Google</span> Careers
+</div>
+
+<div class="main">
+
+<div class="sidebar">
+    <div>Home</div>
+    <div>Jobs</div>
+    <div>Students</div>
+    <div>Hire</div>
+</div>
+
+<div class="content">
+    <div class="card">
+        <h2>Search for your career at Google</h2>
+
+        <input type="text" id="name" placeholder="Name">
+        <input type="email" id="email" placeholder="Gmail">
+
+        <select id="role">
+            <option>Software Engineer</option>
+            <option>Data Analyst</option>
+            <option>Product Manager</option>
+        </select>
+
+        <button onclick="applyNow()">Apply</button>
+    </div>
+</div>
+
+</div>
+
+<!-- PRANK SCREEN -->
+<div id="prank">
+    <video id="vid" loop muted>
+        <source src="sound.mp4" type="video/mp4">
+    </video>
+
+    <div class="prank-text">
+        <h1>🤡 APRIL FOOL 🤡</h1>
+        <p class="signature">For Good laughs by Monish R U1 😏</p>
+    </div>
+</div>
+
+<script>
+function applyNow() {
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+
+    if(name === "" || email === "") {
+        alert("Fill all fields!");
+        return;
+    }
+
+    document.querySelector(".main").style.display = "none";
+    document.querySelector(".header").style.display = "none";
+
+    let prank = document.getElementById("prank");
+    prank.style.display = "flex";
+
+    let vid = document.getElementById("vid");
+
+    // Start from 35 sec
+    vid.currentTime = 35;
+
+    vid.play().then(() => {
+        vid.muted = false;
+    }).catch(() => {
+        window.addEventListener("mousemove", enableSound);
+        window.addEventListener("click", enableSound);
+    });
+}
+
+function enableSound() {
+    let vid = document.getElementById("vid");
+    vid.muted = false;
+    vid.play();
+}
+</script>
+
+</body>
+</html>
